@@ -13,3 +13,7 @@ PR existente tira quatro arquivos internos do build. Check e build aprovados na 
 **Pendências**
 
 Faltam autenticação funcional, remetente SMTP, PWA com atualização testada, auditoria pedagógica e entrega Premium autorizada.
+
+## Verificação adicional
+
+Auditoria em Chromium no build local: 156 aulas, 156 objetivos, 624 questões com 624 campos de explicação e 15 modalidades de jogo. A distribuição por nível foi 14, 35, 29, 26, 26 e 26. A qualidade das explicações e a progressão de dificuldade ainda exigem revisão de conteúdo.
