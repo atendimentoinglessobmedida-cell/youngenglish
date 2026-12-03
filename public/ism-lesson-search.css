@@ -27,3 +27,5 @@
 }
 .young-start button { min-height: 44px; margin: 4px; }
 .young-start button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.ism-lesson-search summary svg,.ism-lesson-actions svg{vertical-align:text-bottom;margin-inline-end:.35em}
