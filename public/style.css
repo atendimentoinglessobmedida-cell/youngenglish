@@ -41,3 +41,9 @@ header nav{flex-wrap:wrap}header nav .nav-group{position:relative;padding:0;marg
 /* Clear contrast on both light pages and dark navigation/hero surfaces. */
 .eyebrow{color:#066c6c}header nav>a:not(.nav){color:#fff}.premium-hero .eyebrow{color:#ffcf3a}
 .module em{color:#066c6c}
+.level-card { border-radius: 1rem; box-shadow: 0 7px 20px #172f4725; }
+.course-head { background: radial-gradient(ellipse at 100% 0%, #34566c, var(--navy) 70%); }
+.level-card :is(button, a):focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .level-card *, .course-head * { animation: none; transition: none; }
+}
