@@ -1,4 +1,29 @@
 (() => {
+  const scriptURL = new URL('minisearch-7.2.0.js', document.currentScript.src);
+  let miniSearchModule;
+
+  async function fuzzyMatches(entries, query, normalize) {
+    if (!entries.length || query.length < 5) return [];
+    try {
+      miniSearchModule ??= import(scriptURL.href).catch(error => {
+        miniSearchModule = undefined;
+        throw error;
+      });
+      await miniSearchModule;
+      const index = new window.MiniSearch({fields:['title','context','keywords']});
+      index.addAll(entries.map((entry,id)=>({
+        id,
+        title:normalize([entry.title, entry.alternateTitle].filter(Boolean).join(' ')),
+        context:normalize(entry.context),
+        keywords:normalize(entry.keywords),
+      })));
+      return index.search(query,{boost:{title:5},combineWith:'AND',prefix:true,fuzzy:.2})
+        .map(result=>entries[result.id]);
+    } catch {
+      return [];
+    }
+  }
+
   function mount(header, lessonCatalog, {levels = []} = {}) {
     if (!header) return;
 
@@ -47,15 +72,17 @@
         const { entries, incomplete } = await lessonCatalog({level: level.value});
         if (version !== searchVersion) return;
         const words = query.split(' ');
-        const matches = entries.filter(entry => entry.accessible === true).flatMap(entry => {
-          const url = new URL(entry.href, location.href);
-          if (url.origin !== location.origin) return [];
+        const accessible = entries.filter(entry => entry.accessible === true &&
+          new URL(entry.href, location.href).origin === location.origin);
+        const exactMatches = accessible.flatMap(entry => {
           const title = normalize([entry.title, entry.alternateTitle].filter(Boolean).join(' '));
           const haystack = normalize([title, entry.context, entry.keywords].filter(Boolean).join(' '));
           if (!words.every(word => haystack.includes(word))) return [];
           const score = normalize(entry.title) === query ? 3 : title.includes(query) ? 2 : words.every(word => title.includes(word)) ? 1 : 0;
           return [{ entry, score }];
         }).sort((left, right) => right.score - left.score).map(match => match.entry);
+        const matches = exactMatches.length ? exactMatches : await fuzzyMatches(accessible, query, normalize);
+        if (version !== searchVersion) return;
         const visible = matches.slice(0, 40);
         for (const entry of visible) {
           const item = document.createElement('li');
