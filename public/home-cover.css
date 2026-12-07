@@ -1,13 +1,13 @@
 header nav.young-home-nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(100%, 580px);
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 440px);
   align-items: start;
   gap: 8px;
 }
 
 header .young-home-nav > :is(button,details) { min-width: 0; margin: 0; }
-header .young-home-nav #young-more > summary { min-height: 48px; }
+header .young-home-nav #young-more > summary { min-height: 48px; width: max-content; margin-inline-start: auto; }
 header .young-home-nav #young-more > summary::after { content: '▾'; margin-inline-start: 4px; }
 header .young-home-nav #young-more[open] > summary::after { content: '▴'; }
 .young-more-grid {
@@ -22,8 +22,6 @@ header .young-home-nav #young-more[open] > summary::after { content: '▴'; }
 .young-more-grid h2 { font-size: 14px; color: #ffda70; margin: 0 0 6px; }
 .young-more-grid section > div { display:flex; flex-wrap:wrap; gap:6px; }
 header nav.young-home-nav .young-more-grid .nav { margin:0; height:auto; min-height:44px; }
-.young-home-nav #young-more[open] { grid-column: 1 / -1; }
-.young-home-nav #young-more[open] > summary { width:max-content; }
 
 body[data-view="levels"] .levels-grid {
   display: grid;
@@ -50,7 +48,5 @@ body[data-view="levels"] .levels-grid .level-access { align-self:start; min-heig
 body[data-view="levels"] .levels-grid .level-info progress { margin-block-start:auto; }
 
 @media (max-width: 700px) {
-  header nav.young-home-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  header .young-home-nav #young-more[open] > summary { width:100%; }
   .young-more-grid section > div > :is(a,button) { flex:1 1 118px; }
 }
