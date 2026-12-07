@@ -1,0 +1,52 @@
+header nav.young-home-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 440px);
+  align-items: start;
+  gap: 8px;
+}
+
+header .young-home-nav > :is(button,details) { min-width: 0; margin: 0; }
+header .young-home-nav #young-more > summary { min-height: 48px; width: max-content; margin-inline-start: auto; }
+header .young-home-nav #young-more > summary::after { content: '▾'; margin-inline-start: 4px; }
+header .young-home-nav #young-more[open] > summary::after { content: '▴'; }
+.young-more-grid {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  margin-block-start: 8px;
+  background: #0b2139;
+  border: 1px solid #ffffff42;
+  border-radius: 12px;
+}
+.young-more-grid h2 { font-size: 14px; color: #ffda70; margin: 0 0 6px; }
+.young-more-grid section > div { display:flex; flex-wrap:wrap; gap:6px; }
+header nav.young-home-nav .young-more-grid .nav { margin:0; height:auto; min-height:44px; }
+
+body[data-view="levels"] .levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: stretch;
+}
+body[data-view="levels"] .levels-grid .level-card {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0;
+}
+body[data-view="levels"] .levels-grid .level-card > .home-level-art {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 2;
+  object-fit:cover;
+  object-position:center;
+  border-radius:0;
+}
+body[data-view="levels"] .levels-grid .level-info { flex:1; display:flex; flex-direction:column; min-width:0; }
+body[data-view="levels"] .levels-grid .level-access { align-self:start; min-height:44px; }
+body[data-view="levels"] .levels-grid .level-info progress { margin-block-start:auto; }
+
+@media (max-width: 700px) {
+  .young-more-grid section > div > :is(a,button) { flex:1 1 118px; }
+}
