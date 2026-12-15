@@ -9,3 +9,37 @@ button:active:not(:disabled),a.primary:active,a.secondary:active{transform:scale
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:hover,button:active,a:hover,a:active,img:hover,.level-card:hover{transform:none!important}}
 
 .motion-toggle{display:block;margin:0 auto 16px;padding:9px 14px;border:1px solid #b8cbd9;border-radius:20px;background:#fff;color:#102944;font-size:13px;cursor:pointer}.motion-toggle:disabled{cursor:default}.reward-confetti{position:fixed;left:50%;top:42%;z-index:1000;pointer-events:none}.reward-confetti i{position:absolute;width:9px;height:14px;border-radius:3px}.motion-paused *,.motion-paused *::before,.motion-paused *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-paused button:hover,.motion-paused a:hover,.motion-paused img:hover,.motion-paused .level-card:hover{transform:none!important}
+
+/* Accessible controls and feedback */
+:is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card) {
+  min-block-size: 44px;
+  scroll-margin-block: 5rem;
+  overflow-wrap: anywhere;
+}
+:is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):focus-visible {
+  outline: 3px solid #075b87;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+:is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]) {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.nav { scroll-padding-inline: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card) { transition: box-shadow 150ms ease, translate 150ms ease, background-color 150ms ease; }
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):not(:disabled):active { translate: 0 1px; }
+}
+@media (hover: hover) {
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):not(:disabled):not(:focus-visible):hover { box-shadow: 0 3px 10px #075b8730, inset 0 -2px #075b87; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card), :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card)::before, :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card)::after { animation: none !important; transition: none !important; }
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):hover { transform: none !important; }
+}
+@media (forced-colors: active) {
+  :is(header a.nav, .nav button, button.lessonpick, .level-card, .game-card, .site-card):focus-visible { outline-color: Highlight; }
+}
+.motion-paused :is(button, a):active { translate: none; }
+@media (prefers-reduced-motion: reduce) { .reward-confetti { display:none; } }
+header a.nav.active { text-decoration: underline; text-underline-offset: 4px; }
