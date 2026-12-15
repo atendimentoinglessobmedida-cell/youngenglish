@@ -1,0 +1,231 @@
+/*
+  ISM Design System - camada de tokens e componentes (v1)
+  Carregada por último em todas as páginas. Não altera conteúdo, lógica nem progresso.
+  Para reverter: remover este arquivo e a linha <link> em cada página.
+  Documentação: docs/DESIGN-SYSTEM.md
+*/
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Cor: marca */
+  --ism-navy: #102944;
+  --ism-navy-2: #1b3d5f;
+  --ism-teal: #087c7c;
+  --ism-teal-soft: #e5f5f4;
+  --ism-yellow: #ffcf3a;
+
+  /* Cor: superfícies e texto */
+  --ism-bg: #edf3f8;
+  --ism-surface: #ffffff;
+  --ism-surface-2: #f4f8fb;
+  --ism-line: #d9e3eb;
+  --ism-text: #102944;
+  --ism-text-soft: #4a6278;
+
+  /* Cor: estados */
+  --ism-success: #0b7a4b;
+  --ism-warning: #b7791f;
+  --ism-danger: #b4501f;
+
+  /* Tipografia */
+  --ism-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ism-fs-xs: 12px;
+  --ism-fs-sm: 14px;
+  --ism-fs-md: 16px;
+  --ism-fs-lg: 20px;
+  --ism-fs-xl: clamp(24px, 3vw, 34px);
+
+  /* Espaçamento (escala de 4px) */
+  --ism-s1: 4px;
+  --ism-s2: 8px;
+  --ism-s3: 12px;
+  --ism-s4: 16px;
+  --ism-s5: 24px;
+  --ism-s6: 32px;
+
+  /* Forma e profundidade */
+  --ism-r-sm: 10px;
+  --ism-r-md: 16px;
+  --ism-r-lg: 22px;
+  --ism-r-pill: 999px;
+  --ism-shadow-1: 0 1px 2px rgba(16, 41, 68, 0.06), 0 2px 8px rgba(16, 41, 68, 0.05);
+  --ism-shadow-2: 0 4px 12px rgba(16, 41, 68, 0.1), 0 12px 28px rgba(16, 41, 68, 0.08);
+
+  /* Interação */
+  --ism-tap: 44px;
+  --ism-focus: 3px solid var(--ism-teal);
+  --ism-ease: 160ms ease;
+
+  /* Compatibilidade com as variáveis antigas */
+  --navy: var(--ism-navy);
+  --teal: var(--ism-teal);
+  --yellow: var(--ism-yellow);
+}
+
+/* ---------- 2. Base ---------- */
+:root {
+  font-family: var(--ism-font);
+  color: var(--ism-text);
+  background: var(--ism-bg);
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: var(--ism-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Cabeçalho e navegação ---------- */
+header {
+  background: linear-gradient(135deg, var(--ism-navy) 0%, var(--ism-navy-2) 100%);
+  box-shadow: var(--ism-shadow-1);
+}
+
+header .nav {
+  border-radius: var(--ism-r-pill);
+  min-height: var(--ism-tap);
+  transition: background var(--ism-ease), color var(--ism-ease);
+}
+
+header .nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+header .nav.active {
+  background: var(--ism-yellow);
+  color: var(--ism-navy);
+}
+
+header .nav-link[aria-current="page"] {
+  background: var(--ism-yellow);
+  color: var(--ism-navy);
+}
+
+/* Celular: menu em uma única linha rolável, em vez de 4 linhas empilhadas */
+@media (max-width: 680px) {
+  header {
+    padding: 12px 14px;
+    gap: var(--ism-s3);
+  }
+
+  header nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -14px;
+    padding: 0 14px 2px;
+    width: calc(100% + 28px);
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .nav {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    padding: 10px 16px;
+  }
+}
+
+/* ---------- 4. Botões ---------- */
+.primary,
+.secondary {
+  border-radius: var(--ism-r-pill);
+  min-height: var(--ism-tap);
+  transition: transform var(--ism-ease), box-shadow var(--ism-ease), background var(--ism-ease);
+}
+
+.primary {
+  background: var(--ism-teal);
+  box-shadow: var(--ism-shadow-1);
+}
+
+.primary:hover {
+  box-shadow: var(--ism-shadow-2);
+  transform: translateY(-1px);
+}
+
+.primary:active,
+.secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.secondary {
+  background: var(--ism-surface-2);
+  border: 1px solid var(--ism-line);
+}
+
+.option,
+.lessonpick,
+.step {
+  min-height: var(--ism-tap);
+}
+
+/* ---------- 5. Cartões e superfícies ---------- */
+aside,
+article,
+.question,
+.word,
+.project-card,
+.course-head {
+  border-radius: var(--ism-r-md);
+}
+
+aside,
+.project-card {
+  box-shadow: var(--ism-shadow-1);
+}
+
+.course-head {
+  border-radius: var(--ism-r-md) var(--ism-r-md) 0 0;
+  background: linear-gradient(135deg, var(--ism-navy) 0%, var(--ism-navy-2) 100%);
+}
+
+article {
+  border-radius: 0 0 var(--ism-r-md) var(--ism-r-md);
+}
+
+.tag {
+  border-radius: var(--ism-r-pill);
+  padding: 4px 12px;
+}
+
+.module {
+  border-radius: var(--ism-r-sm);
+  transition: background var(--ism-ease);
+}
+
+.module:hover {
+  background: var(--ism-surface-2);
+}
+
+.module.active {
+  background: var(--ism-teal-soft);
+}
+
+/* ---------- 6. Formulários ---------- */
+select,
+textarea,
+input[type="text"],
+input[type="email"] {
+  border-radius: var(--ism-r-sm);
+}
+
+/* ---------- 7. Acessibilidade de movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
