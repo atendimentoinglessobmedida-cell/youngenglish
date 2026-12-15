@@ -221,6 +221,22 @@ input[type="email"] {
   border-radius: var(--ism-r-sm);
 }
 
+/* ---------- 8. Alvos de toque (auditoria 15/12/2026: links de rodapé e "voltar" tinham ~19 px) ---------- */
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ism-s4);
+}
+
+.site-footer-links a,
+.site-back,
+.site-note a,
+.site-main details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ism-tap);
+}
+
 /* ---------- 7. Acessibilidade de movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   * {
