@@ -1,0 +1,58 @@
+.student-cover[hidden], header .student-nav [hidden], header .student-nav > :not([data-student-nav]) { display: none !important; }
+.student-home :is(.topline, .workspace, #rewardbar, #adult-audio-controls, #young-audio-controls) { display: none !important; }
+
+header nav.student-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 34rem);
+  gap: .45rem;
+  overflow: visible;
+  padding: 0;
+}
+
+header .student-nav > :is(button, details) { margin: 0; min-width: 0; width: 100%; }
+header .student-nav .student-toggle {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem;
+  text-align: center;
+  white-space: normal;
+}
+header .student-nav > details > summary { list-style: none; }
+header .student-nav > details > summary::-webkit-details-marker { display: none; }
+header .student-nav > details > summary::after { content: '▾'; margin-inline-start: .25rem; }
+header .student-nav > details[open] > summary::after { content: '▴'; }
+header .student-nav details[open] { position: static; }
+header .student-nav details[open] > summary { background: #fff; color: #102944; }
+.student-menu-panel {
+  grid-column: 1 / -1;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 20;
+  max-height: 58vh;
+  overflow: auto;
+  padding: .8rem;
+  border: 1px solid #b7c7d8;
+  border-radius: .75rem;
+  background: #102944;
+  color: #fff;
+}
+header nav.student-nav { position: relative; }
+.student-menu-grid { display: grid; gap: .4rem; }
+header .student-menu-grid > :is(a,button) {
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  text-align: start;
+}
+.student-menu-panel details > summary { min-height: 44px; padding: .5rem 0; cursor: pointer; }
+.student-menu-panel #student-progress { color: #102944; }
+.student-menu-panel .ism-missions progress { width: 100%; }
+.student-cover { max-width: 42rem; padding-block: clamp(1rem, 5vw, 3rem); }
+.student-cover h1 { margin: 0 0 1rem; font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1.15; }
+.student-next { min-height: 0; padding: 1rem; border-radius: .9rem; background: #fff; color: #182840; border: 1px solid #cad4e2; }
+.student-next h2 { margin: .2rem 0 .8rem; overflow-wrap: anywhere; }
+.student-cover :is(button, a) { min-height: 44px; }
+.student-cover .secondary { margin-top: .7rem; }
