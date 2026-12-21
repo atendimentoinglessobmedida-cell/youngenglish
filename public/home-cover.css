@@ -1,0 +1,23 @@
+body[data-view="levels"] .levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: stretch;
+}
+body[data-view="levels"] .levels-grid .level-card {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0;
+}
+body[data-view="levels"] .levels-grid .level-card > .home-level-art {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 2;
+  object-fit:cover;
+  object-position:center;
+  border-radius:0;
+}
+body[data-view="levels"] .levels-grid .level-info { flex:1; display:flex; flex-direction:column; min-width:0; }
+body[data-view="levels"] .levels-grid .level-access { align-self:start; min-height:44px; }
+body[data-view="levels"] .levels-grid .level-info progress { margin-block-start:auto; }
