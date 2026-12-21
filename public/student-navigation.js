@@ -1,5 +1,31 @@
 (() => {
-  const nav = document.querySelector('header nav');
+  const nav = document.querySelector('header nav.student-nav');
+  document.querySelector('main').insertAdjacentHTML('afterbegin', `<section class="student-cover" id="student-cover" data-course="young" lang="pt-BR" translate="no" hidden>
+  <h1 tabindex="-1">Próxima aula</h1>
+  <article class="student-next">
+    <h2 lang="en" id="student-lesson-name"></h2>
+    <button class="primary" type="button" id="student-lesson-action">Começar primeira aula</button>
+  </article>
+  <button class="secondary" type="button" id="student-levels">Ver todos os níveis</button>
+</section>`);
+  nav.insertAdjacentHTML('beforeend', `<button data-student-nav class="nav student-toggle" id="student-study" type="button" lang="pt-BR" translate="no">Estudar</button>
+<details data-student-nav class="nav-group" id="student-practice" lang="pt-BR" translate="no">
+  <summary class="student-toggle">Praticar</summary>
+  <div class="student-menu-panel">
+    <div class="nav-group student-menu-grid">
+      <button class="nav" type="button" data-stage="3">Gramática</button>
+      <button class="nav" type="button" data-stage="2">Áudio</button>
+      <button class="nav" type="button" id="student-games">Jogos</button>
+    </div>
+    <details><summary>Mais atividades</summary><div class="nav-group student-menu-grid" id="student-practice-links"></div></details>
+    <div id="student-missions"></div>
+  </div>
+</details>
+<details data-student-nav class="nav-group" id="student-more" lang="pt-BR" translate="no">
+  <summary class="student-toggle">Mais</summary>
+  <div class="student-menu-panel"><div class="nav-group student-menu-grid" id="student-more-links"></div><details id="student-progress-settings"><summary>Salvar ou transferir progresso</summary></details></div>
+</details>
+<div data-student-nav id="student-secondary" hidden></div>`);
   const cover = document.getElementById('student-cover');
   const practice = document.getElementById('student-practice');
   const more = document.getElementById('student-more');

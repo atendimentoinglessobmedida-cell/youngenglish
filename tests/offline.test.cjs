@@ -14,3 +14,14 @@ test('updates preserve the current shell and caches belonging to other apps',asy
 test('API, account and authenticated requests bypass cached content',()=>{const a=app({cached:new Response('previous account')});for(const pathname of ['/api/young/progress','/account','/account.html'])assert.equal(a.fetch('cors',pathname),undefined);assert.equal(a.fetch('cors','/other',new Headers({Authorization:'Bearer fixture'})),undefined);assert.equal(a.written.length,0)});
 test('private and no-store responses are never written to the offline cache',async()=>{for(const cacheControl of ['private, max-age=0','no-store']){const a=app({online:true,cacheControl});assert.equal((await a.fetch()).status,200);assert.equal(a.written.length,0)}});
 
+
+test('every lesson entry uses the shared navigation and is included in the offline shell', () => {
+  const entryPages = ['index', 'basic', 'elementary', 'pre-intermediate', 'intermediate', 'upper', 'advanced'];
+  for (const entry of entryPages) {
+    const html = fs.readFileSync(path.join(__dirname, '../public', entry + '.html'), 'utf8');
+    assert.match(html, /<nav class="student-nav" aria-label="Principal">/, entry);
+    assert.match(html, /href="student-navigation\.css"/, entry);
+    assert.match(html, /src="student-navigation\.js" defer/, entry);
+    assert.ok(source.includes("'./" + entry + ".html'"), entry);
+  }
+});
