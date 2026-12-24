@@ -47,3 +47,8 @@ header nav{flex-wrap:wrap}header nav .nav-group{position:relative;padding:0;marg
 @media (prefers-reduced-motion: reduce) {
   .level-card *, .course-head * { animation: none; transition: none; }
 }
+
+.lesson-disclosure { margin-block: .5rem; min-width: 0; }
+.lesson-disclosure > summary { min-height: 44px; padding: .55rem .7rem; cursor: pointer; font-weight: 700; }
+.lesson-disclosure > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#lessonbody ~ .bottom #next { min-height: 44px; }
