@@ -190,6 +190,13 @@
   const previousRender = render;
   render = function () {
     previousRender();
+    if (!easy && view === 'learn') {
+      const [lessonId] = location.hash.slice(1).split('/');
+      if (lessonId === lessons[current]?.id) {
+        const hash = '#' + lessonId + (step ? '/' + step : '');
+        if (location.hash !== hash) history.replaceState(history.state, '', hash);
+      }
+    }
     if (easy && view === 'learn' && !lessons[current]._locked) recentLesson = { index: current, stage: step };
     updateCover();
   };
